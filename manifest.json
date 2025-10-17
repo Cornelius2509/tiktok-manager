@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "TikTok Manager Helper",
+  "version": "0.0.2",
+  "description": "Ouvre les notifications Likes et extrait les profils qui ont liké.",
+  "permissions": ["tabs", "scripting"],
+  "host_permissions": ["https://www.tiktok.com/*"],
+  "action": {
+    "default_title": "Ouvrir TikTok"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.tiktok.com/*"],
+      "js": ["content/index.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content/modules/*.js"
+      ],
+      "matches": ["https://www.tiktok.com/*"]
+    }
+  ]
+}

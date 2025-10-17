@@ -1,0 +1,16 @@
+# Node / build
+node_modules/
+dist/
+build/
+
+# System
+.DS_Store
+
+# VSCode
+.vscode/
+
+# Logs
+*.log
+
+# Temporary
+temp/
